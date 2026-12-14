@@ -84,3 +84,5 @@ omarchy agent look plugin ~/.config/omarchy/plugins/reuben.wrapped
 ## License
 
 [MIT](LICENSE)
+
+> **Third-party scripts notice:** This repository does **not** include Adam Holter’s Wrapped by Adam scripts. On first sync (or via **Update Scripts**), the plugin downloads `wrapped-skill.zip` directly from `https://wrappedbyadam.com/skill/wrapped-skill.zip` into your local state directory (`~/.local/state/omarchy/wrapped/wrapped-skill/`). Those scripts are third-party software owned by Wrapped by Adam and are **not** covered by this repository’s MIT license.
