@@ -14,17 +14,11 @@ An Omarchy shell plugin (`service` + `bar-widget`) for [Wrapped by Adam](https:/
 
 ## Installation
 
+Install from the Omarchy Plugin Marketplace or directly with `omarchy plugin add`:
+
 ```bash
 omarchy plugin add https://github.com/ReubenBTalbott/omarchy-wrapped.git --enable
 omarchy bar move reuben.wrapped --after omarchy.agents
-```
-
-Or install manually:
-
-```bash
-git clone https://github.com/ReubenBTalbott/omarchy-wrapped.git ~/.config/omarchy/plugins/reuben.wrapped
-omarchy plugin validate ~/.config/omarchy/plugins/reuben.wrapped
-omarchy plugin enable reuben.wrapped
 ```
 
 ## Setup
