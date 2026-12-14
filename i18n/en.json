@@ -1,0 +1,64 @@
+{
+  "title": "Wrapped by Adam",
+  "code.unconfigured": "Not configured · paste code below",
+  "code.keyed": "%1 · multi-machine",
+  "code.legacy": "%1 · single-slot",
+  "mode.label": "Sync mode",
+  "mode.auto": "Auto",
+  "mode.manual": "Manual",
+  "mode.autoHint": "Live limit tracking + automatic weekly numbers sync.",
+  "mode.manualHint": "Live limit tracking on. Upload only when you click.",
+  "status.syncing": "Syncing…",
+  "status.launchingReview": "Starting review…",
+  "status.updatingScripts": "Updating scripts…",
+  "status.error": "Error",
+  "status.ready": "Ready",
+  "status.neverSynced": "Not synced yet",
+  "time.justNow": "Just now",
+  "time.minutesAgo": {
+    "one": "%1 min ago",
+    "other": "%1 mins ago"
+  },
+  "time.hoursAgo": {
+    "one": "%1 hr ago",
+    "other": "%1 hrs ago"
+  },
+  "time.daysAgo": {
+    "one": "%1 day ago",
+    "other": "%1 days ago"
+  },
+  "stats.responses": "Responses",
+  "stats.sessions": "Sessions",
+  "stats.listCost": "List cost",
+  "stats.lastSync": "Last sync",
+  "stats.machines": "Machines",
+  "stats.limits": "Limit log",
+  "stats.topModel": "Top model",
+  "stats.costUsd": "$%1",
+  "stats.readingsLive": {
+    "one": "%1 reading · live",
+    "other": "%1 readings · live"
+  },
+  "stats.machineCount": {
+    "one": "%1 machine",
+    "other": "%1 machines"
+  },
+  "actions.syncNow": "Sync Numbers Now",
+  "actions.syncing": "Syncing Numbers…",
+  "actions.fullReview": "Run Full LLM Review (7d)",
+  "actions.launchingReview": "Launching Review…",
+  "actions.reviewVia": "Review agent",
+  "actions.runnerT3": "T3 Code",
+  "actions.runnerOmarchy": "Omarchy",
+  "actions.openWrapped": "Open Wrapped",
+  "actions.updateScripts": "Update Scripts",
+  "link.copyPrompt": "Copy Link Prompt",
+  "link.changeCode": "Code / Key",
+  "link.setCodeKey": "Set Code & Key (Multi-Machine)",
+  "link.placeholder": "Paste WBA-… + WBK-… or Wrapped prompt",
+  "link.save": "Save",
+  "link.cancel": "Cancel",
+  "tooltip.summary": "Wrapped by Adam · %1 · %2 responses",
+  "tooltip.syncing": "Wrapped by Adam · Syncing…",
+  "tooltip.error": "Wrapped by Adam · Error: %1"
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "reuben.wrapped",
+  "name": "Wrapped by Adam",
+  "version": "1.1.0",
+  "author": "Reuben Talbott",
+  "license": "MIT",
+  "homepage": "https://github.com/ReubenBTalbott/omarchy-wrapped",
+  "description": "Passively records AI coding agent plan limits, syncs Wrapped by Adam stats with native per-machine keys, and launches full 7-day LLM privacy reviews.",
+  "kinds": ["service", "bar-widget"],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Wrapped by Adam",
+    "description": "Track agent limits, sync multi-machine Wrapped stats, and trigger 7-day LLM privacy reviews",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
