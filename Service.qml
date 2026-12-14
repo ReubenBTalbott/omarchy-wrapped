@@ -56,7 +56,7 @@ Item {
   function applyConfig(raw) {
     if (!raw || raw.trim() === "") return
     try {
-      var cfg = JSON.parse(raw)
+      const cfg = JSON.parse(raw)
       if (!cfg || typeof cfg !== "object") return
       if (typeof cfg.code === "string" && cfg.code.length > 0) code = cfg.code
       if (cfg.mode === "auto" || cfg.mode === "manual") mode = cfg.mode
@@ -71,7 +71,7 @@ Item {
   function applyStatus(raw) {
     if (!raw || raw.trim() === "") return
     try {
-      var st = JSON.parse(raw)
+      const st = JSON.parse(raw)
       if (!st || typeof st !== "object") return
       syncing = Boolean(st.syncing) || syncProc.running
       reviewLaunching = Boolean(st.reviewLaunching) || reviewProc.running

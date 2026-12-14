@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import qs.Ui
 import qs.Commons
 import qs.Commons as Commons
@@ -9,9 +8,43 @@ BarWidget {
   id: root
   moduleName: "reuben.wrapped"
 
-  readonly property var wrappedService: bar && bar.shell ? bar.shell.serviceFor("reuben.wrapped") : null
+  property var wrappedService: null
+  property int _serviceResolveTries: 0
   readonly property string homeDir: Quickshell.env("HOME") || ""
   readonly property string stateDir: homeDir + "/.local/state/omarchy/wrapped"
+
+  function resolveService() {
+    if (!root.bar || !root.bar.shell || typeof root.bar.shell.serviceFor !== "function") {
+      wrappedService = null
+      return
+    }
+    const svc = root.bar.shell.serviceFor("reuben.wrapped")
+    if (svc) {
+      wrappedService = svc
+      serviceRetryTimer.stop()
+    } else if (_serviceResolveTries < 12) {
+      serviceRetryTimer.restart()
+    }
+  }
+
+  onBarChanged: {
+    _serviceResolveTries = 0
+    resolveService()
+  }
+
+  onUnderFullscreenChanged: {
+    if (root.underFullscreen) root.close()
+  }
+
+  Timer {
+    id: serviceRetryTimer
+    interval: 250
+    repeat: false
+    onTriggered: {
+      root._serviceResolveTries += 1
+      root.resolveService()
+    }
+  }
 
   property bool popupOpen: false
   property bool codeInputOpen: false
@@ -44,13 +77,13 @@ BarWidget {
     directory: Qt.resolvedUrl("i18n")
   }
 
-  WatchedFile {
+  Commons.WatchedFile {
     id: fallbackConfigFile
     path: root.wrappedService ? "" : (root.stateDir + "/config.json")
     onTextChanged: root.parseFallbackConfig(text)
   }
 
-  WatchedFile {
+  Commons.WatchedFile {
     id: fallbackStatusFile
     path: root.wrappedService ? "" : (root.stateDir + "/status.json")
     onTextChanged: root.parseFallbackStatus(text)
@@ -59,7 +92,7 @@ BarWidget {
   function parseFallbackConfig(raw) {
     if (!raw || raw.trim() === "") return
     try {
-      var parsed = JSON.parse(raw)
+      const parsed = JSON.parse(raw)
       if (parsed && typeof parsed === "object") _fallbackCfg = parsed
     } catch (e) {}
   }
@@ -67,7 +100,7 @@ BarWidget {
   function parseFallbackStatus(raw) {
     if (!raw || raw.trim() === "") return
     try {
-      var parsed = JSON.parse(raw)
+      const parsed = JSON.parse(raw)
       if (parsed && typeof parsed === "object") _fallbackSt = parsed
     } catch (e) {}
   }
@@ -170,17 +203,26 @@ BarWidget {
     return currentMode === "auto" ? tr.t("mode.auto") : tr.t("mode.manual")
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   WidgetButton {
     id: button
-    anchors.fill: parent
     bar: root.bar
+    width: root.vertical ? root.barSize : implicitWidth
+    height: root.vertical ? implicitHeight : root.barSize
+    x: root.vertical ? 0
+      : (root.fixedEdge === "start" ? 0
+        : (root.fixedEdge === "end" ? Math.max(0, root.width - width) : Math.max(0, (root.width - width) / 2)))
+    y: !root.vertical ? 0
+      : (root.fixedEdge === "start" ? 0
+        : (root.fixedEdge === "end" ? Math.max(0, root.height - height) : Math.max(0, (root.height - height) / 2)))
+    foreground: root.bar ? root.bar.barForeground : Commons.Color.foreground
     text: root.isSyncing ? "󰓦" : "󰊡"
     fontSize: Style.font.icon
     centerFigures: false
     active: root.hasError
+    concealed: root.underFullscreen
     tooltipText: root.buildTooltip()
 
     onPressed: function(mouseButton) {
@@ -777,6 +819,7 @@ BarWidget {
   }
 
   Component.onCompleted: {
+    resolveService()
     if (!wrappedService) {
       parseFallbackConfig(fallbackConfigFile.text)
       parseFallbackStatus(fallbackStatusFile.text)
